@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SALUDABLE_IOS.Views.RecetasPage"
+             Title="Recetas Saludables">
+
+    <ContentPage.Content>
+        <StackLayout>
+            <!-- Título -->
+            <Label Text="📋 RECETAS DISPONIBLES" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,20"/>
+
+            <!-- Buscador -->
+            <SearchBar x:Name="Buscador"
+                       Placeholder="Buscar por nombre, categoría o ingrediente..."
+                       TextChanged="OnBuscarTextoCambiado"
+                       HeightRequest="45"/>
+
+            <!-- Lista de recetas con botón eliminar -->
+            <ListView x:Name="ListaRecetas"
+                      ItemSelected="OnRecetaSeleccionada"
+                      HasUnevenRows="True"
+                      SeparatorVisibility="None">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Frame Margin="10,5" Padding="15" CornerRadius="10">
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+                                    <!-- Nombre -->
+                                    <Label Grid.Row="0" Grid.Column="0"
+                                           Text="{Binding Nombre}" 
+                                           FontSize="16" 
+                                           FontAttributes="Bold"/>
+
+                                    <!-- Botón eliminar -->
+                                    <Button Grid.Row="0" Grid.Column="1"
+                                            Text="🗑️"
+                                            FontSize="12"
+                                            WidthRequest="35"
+                                            HeightRequest="35"
+                                            CornerRadius="17"
+                                            BackgroundColor="#FFEBEE"
+                                            TextColor="#F44336"
+                                            BorderColor="#F44336"
+                                            BorderWidth="1"
+                                            Clicked="OnEliminarRecetaClicked"
+                                            CommandParameter="{Binding .}"/>
+
+                                    <!-- Descripción -->
+                                    <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                           Text="{Binding Descripcion}" 
+                                           FontSize="14"
+                                           TextColor="Gray"
+                                           MaxLines="2"
+                                           LineBreakMode="TailTruncation"
+                                           Margin="0,5,0,0"/>
+
+                                    <!-- Categoría y tiempo -->
+                                    <StackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                                 Orientation="Horizontal"
+                                                 Spacing="10"
+                                                 Margin="0,5,0,0">
+                                        <Label Text="{Binding Categoria, StringFormat='📁 {0}'}" 
+                                               FontSize="12"
+                                               TextColor="Blue"/>
+
+                                        <Label Text="•" TextColor="Gray"/>
+
+                                        <Label Text="{Binding TiempoPreparacion, StringFormat='⏱️ {0}'}" 
+                                               FontSize="12"
+                                               TextColor="Green"/>
+                                    </StackLayout>
+
+                                    <!-- Dificultad -->
+                                    <StackLayout Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2"
+                                                 Orientation="Horizontal"
+                                                 Margin="0,5,0,0">
+                                        <Label Text="Dificultad:" 
+                                               FontSize="12"/>
+                                        <Label Text="{Binding DificultadEstrellas}" 
+                                               FontSize="12"
+                                               TextColor="Orange"
+                                               FontAttributes="Bold"/>
+                                        <Label Text="{Binding DificultadTexto, StringFormat='({0})'}" 
+                                               FontSize="12"
+                                               TextColor="Gray"/>
+                                    </StackLayout>
+                                </Grid>
+                            </Frame>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <!-- Botón para agregar nueva receta -->
+            <Button Text="➕ AGREGAR NUEVA RECETA" 
+                    Clicked="OnAgregarRecetaClicked"
+                    BackgroundColor="#2196F3"
+                    TextColor="White"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    HeightRequest="50"
+                    CornerRadius="10"
+                    Margin="20,10"
+                    Padding="10"/>
+
+            <!-- Botones existentes -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="20,5">
+                <Button Grid.Column="0"
+                        Text="🔄 Cargar Recetas" 
+                        Clicked="OnCargarRecetasClicked"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"
+                        HeightRequest="45"/>
+
+                <Button Grid.Column="1"
+                        Text="🚪 Cerrar Sesión" 
+                        Clicked="OnCerrarSesionClicked"
+                        BackgroundColor="#9E9E9E"
+                        TextColor="White"
+                        HeightRequest="45"/>
+            </Grid>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

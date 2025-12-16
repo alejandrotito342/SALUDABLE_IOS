@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SALUDABLE_IOS.Views.NuevaRecetaPage"
+             Title="➕ Nueva Receta">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+
+            <!-- Título -->
+            <Label Text="AGREGAR NUEVA RECETA" 
+                   FontSize="20" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <!-- Nombre -->
+            <Label Text="Nombre de la receta:*"/>
+            <Entry x:Name="EntryNombre" 
+                   Placeholder="Ej: Ensalada César"/>
+
+            <!-- Descripción -->
+            <Label Text="Descripción:*"/>
+            <Editor x:Name="EditorDescripcion" 
+                    HeightRequest="60"
+                    Placeholder="Breve descripción de la receta"/>
+
+            <!-- Categoría -->
+            <Label Text="Categoría:*"/>
+            <Picker x:Name="PickerCategoria" 
+                    Title="Selecciona categoría">
+                <Picker.Items>
+                    <x:String>Desayuno</x:String>
+                    <x:String>Almuerzo</x:String>
+                    <x:String>Cena</x:String>
+                    <x:String>Postre</x:String>
+                    <x:String>Ensalada</x:String>
+                    <x:String>Sopa</x:String>
+                    <x:String>Vegetariano</x:String>
+                    <x:String>Vegano</x:String>
+                    <x:String>Bajo en calorías</x:String>
+                    <x:String>Rápido</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <!-- Tiempo de preparación -->
+            <Label Text="Tiempo de preparación:*"/>
+            <Entry x:Name="EntryTiempo" 
+                   Placeholder="Ej: 30 minutos"/>
+
+            <!-- Dificultad -->
+            <Label Text="Dificultad:*"/>
+            <Picker x:Name="PickerDificultad" 
+                    Title="Selecciona dificultad">
+                <Picker.Items>
+                    <x:String>Fácil</x:String>
+                    <x:String>Medio</x:String>
+                    <x:String>Difícil</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <!-- Ingredientes -->
+            <Label Text="Ingredientes:*"/>
+            <Editor x:Name="EditorIngredientes" 
+                    HeightRequest="120"
+                    Placeholder="Lista de ingredientes (uno por línea)"/>
+
+            <!-- Instrucciones -->
+            <Label Text="Instrucciones:*"/>
+            <Editor x:Name="EditorInstrucciones" 
+                    HeightRequest="150"
+                    Placeholder="Describe los pasos para preparar la receta"/>
+
+            <!-- URL de imagen (opcional) -->
+            <Label Text="URL de imagen (opcional):"/>
+            <Entry x:Name="EntryImagenUrl" 
+                   Placeholder="https://ejemplo.com/imagen.jpg"/>
+
+            <!-- Botones -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,20">
+                <Button Grid.Column="0"
+                        Text="Cancelar" 
+                        BackgroundColor="LightGray"
+                        TextColor="Black"
+                        HeightRequest="50"
+                        CornerRadius="10"
+                        Clicked="OnCancelarClicked"/>
+
+                <Button Grid.Column="1"
+                        Text="Guardar Receta" 
+                        BackgroundColor="#2196F3"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        CornerRadius="10"
+                        Clicked="OnGuardarClicked"/>
+            </Grid>
+
+            <!-- Nota -->
+            <Label Text="* Campos obligatorios" 
+                   FontSize="12" 
+                   TextColor="Gray"
+                   HorizontalOptions="Center"/>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
